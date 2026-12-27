@@ -110,4 +110,13 @@ class ClientOptionsUnitTests {
         assertThat(sut.getDisconnectedBehavior()).isEqualTo(ClientOptions.DisconnectedBehavior.DEFAULT);
     }
 
+    @Test
+    void mutateShouldPreserveUseHashIndexQueue() {
+
+        boolean useHashIndexQueue = !ClientOptions.DEFAULT_USE_HASH_INDEX_QUEUE;
+        ClientOptions options = ClientOptions.builder().useHashIndexQueue(useHashIndexQueue).build();
+
+        assertThat(options.mutate().build().isUseHashIndexedQueue()).isEqualTo(useHashIndexQueue);
+    }
+
 }

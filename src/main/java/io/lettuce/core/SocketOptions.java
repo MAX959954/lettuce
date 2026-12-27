@@ -253,6 +253,8 @@ public class SocketOptions {
         builder.connectTimeout = this.getConnectTimeout();
         builder.keepAlive = this.getKeepAlive();
         builder.tcpNoDelay = this.isTcpNoDelay();
+        builder.extendedKeepAlive = this.isExtendedKeepAlive();
+        builder.tcpUserTimeout = this.getTcpUserTimeout();
 
         return builder;
     }
